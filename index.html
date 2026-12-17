@@ -23,6 +23,8 @@ button,input{font:inherit;color:inherit}
 .top{padding:28px 0 8px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:44px;width:auto}
+.brand .out{margin-left:auto;font-size:14px;color:var(--soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:4px 14px}
+.brand .out:hover{color:inherit;border-color:currentColor}
 .brand .t{font-family:Quicksand,sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 h1{font-size:clamp(32px,5vw,46px);margin:26px 0 6px}
 .lede{color:var(--soft);margin:0 0 22px;max-width:36em}
@@ -151,10 +153,11 @@ footer p{margin:0 0 6px}
     <p class="gmsg" id="gateMsg"></p>
     <button type="button" class="go" id="signIn">Sign in with your Tallis Google account</button>
     <p class="small">Only Thomas Tallis staff can open the Handbook.</p>
+    <p class="small">The first time you sign in, Google will ask you to let the TALLIS Handbook see your Google Sheets. This is how it reads its own content, which is kept in a Google Sheet. It doesn’t look at your other files and can’t change anything. You’ll only be asked once.</p>
   </section>
   <div id="app" hidden>
   <header class="top">
-    <div class="brand"><img src="logo.png" alt="Thomas Tallis School"></div>
+    <div class="brand"><img src="logo.png" alt="Thomas Tallis School"><a href="#" class="out" data-signout>Sign out</a></div>
     <h1>TALLIS Handbook</h1>
     <p class="lede">How things work at Tallis, for everyone who works here. If you’re new, start with the first section. Each answer comes first; open it for the detail.</p>
   </header>
@@ -176,7 +179,7 @@ footer p{margin:0 0 6px}
   <footer>
     <p>For how we like to do things here, see <a href="https://tallisculture.com/">TALLIS Culture</a>.</p>
     <p>Something wrong or missing? Use the link under any topic, or email <a href="mailto:comms@thomastallis.org.uk">comms@thomastallis.org.uk</a>.</p>
-    <p><a href="#" id="signOut">Sign out</a></p>
+    <p><a href="#" data-signout>Sign out</a></p>
   </footer>
   </div>
 </div>
@@ -415,7 +418,7 @@ function start(){
   if(t&&t.exp>Date.now()){token=t.v;load()}else gate("");
 })();
 document.getElementById("signIn").addEventListener("click",signIn);
-document.getElementById("signOut").addEventListener("click",signOut);
+document.querySelectorAll("[data-signout]").forEach(a=>a.addEventListener("click",signOut));
 </script>
 <script src="https://accounts.google.com/gsi/client" async onload="gisReady()"></script>
 </body>
