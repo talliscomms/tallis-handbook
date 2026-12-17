@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TALLIS Handbook</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Catamaran:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1e25);--ink:light-dark(#193844,#e4eef2);--soft:light-dark(#4d6570,#9db3bd);--blue:light-dark(#2b6480,#7fb6d1);--orange:light-dark(#d95a10,#f2873f);--tint:light-dark(#f2f7f9,#16303b);--rule:light-dark(#d5e2e8,#2a4552);--done:light-dark(#2f7a4f,#7fd1a1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Catamaran,system-ui,sans-serif}
+h1,h2,h3{font-family:Quicksand,Catamaran,system-ui,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+button,input{font:inherit;color:inherit}
+
+/* top */
+.top{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:44px;width:auto}
+.brand .t{font-family:Quicksand,sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+h1{font-size:clamp(32px,5vw,46px);margin:26px 0 6px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:36em}
+.proto{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--rule);border-radius:99px;padding:2px 12px;margin-bottom:6px}
+
+/* search */
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid transparent}
+.search.stuck{border-bottom-color:var(--rule)}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.totop{border:1px solid var(--rule);background:var(--bg);border-radius:99px;padding:2px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.totop:hover{border-color:var(--blue)}
+.totop::before{content:"\2191";margin-right:6px;color:var(--soft)}
+.secend{margin:12px 0 0;font-size:14px}
+.secend a{color:var(--soft)}
+.search label{display:block;font-family:Quicksand,sans-serif;font-weight:600;font-size:15px;margin-bottom:6px}
+.search input{width:100%;padding:13px 16px;font-size:18px;border:1.5px solid var(--rule);border-radius:12px;background:var(--tint);outline:none}
+.search input:focus{border-color:var(--blue);background:var(--bg)}
+.results{margin:10px 0 0;padding:0;list-style:none}
+.results li a{display:block;padding:10px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.results li b{font-family:Quicksand,sans-serif;font-weight:600}
+.results li span{display:block;color:var(--soft);font-size:15px}
+.results .none{color:var(--soft);padding:10px 4px}
+
+/* now strip */
+.now{margin:18px 0 8px;padding:16px 18px;border-radius:14px;background:var(--tint);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.now .clock{font-family:Quicksand,sans-serif;font-weight:700;font-size:28px;font-variant-numeric:tabular-nums}
+.now .what{font-size:18px}
+.now .what b{font-family:Quicksand,sans-serif;font-weight:600}
+.now .next{color:var(--soft);font-size:15px;flex-basis:100%}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:99px;overflow:hidden;margin-left:auto;font-size:14px}
+.seg button{border:0;background:none;padding:4px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+
+/* shortcuts */
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;padding:0;list-style:none}
+.quick a{display:block;padding:7px 14px 7px 12px;border:1px solid var(--rule);border-radius:99px;text-decoration:none;color:var(--ink);font-size:15px}
+.quick a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--blue));margin-right:8px;vertical-align:1px}
+.quick a:hover{border-color:var(--c,var(--blue))}
+
+/* sections */
+section.sec{margin:34px 0 0;scroll-margin-top:110px}
+section.sec>h2{font-size:clamp(24px,3.2vw,30px);display:flex;align-items:baseline;gap:12px}
+section.sec{--c:var(--blue)}
+section.sec::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--c);margin-bottom:12px}
+section.sec>h2 .n{font-size:15px;color:var(--c);font-weight:700;min-width:1.4em}
+details.t[open]{box-shadow:inset 3px 0 0 var(--c);padding-left:16px;background:color-mix(in srgb,var(--c) 4%,transparent)}
+details.t>summary:hover h3{color:var(--c)}
+section.sec .links a{background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--ink)}
+section.sec table.tt tr.cur td{color:var(--c)}
+section.sec>p.sum{color:var(--soft);margin:4px 0 12px 0}
+details.t{border-top:1px solid var(--rule);scroll-margin-top:110px}
+details.t:last-of-type{border-bottom:1px solid var(--rule)}
+details.t>summary{list-style:none;cursor:pointer;padding:14px 36px 14px 0;position:relative}
+details.t>summary::-webkit-details-marker{display:none}
+details.t>summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .15s}
+details.t[open]>summary::after{transform:rotate(225deg);top:26px}
+details.t>summary h3{font-size:19px}
+details.t>summary .a{display:block;margin-top:3px;color:var(--ink)}
+details.t>summary .a.soft{color:var(--soft)}
+.body{padding:0 0 18px;max-width:40em}
+.body p{margin:0 0 10px}
+.body ul,.body ol{margin:0 0 10px;padding-left:22px}
+.body li{margin:3px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a,.links span{display:inline-block;font-size:15px;padding:6px 14px;border-radius:99px;background:var(--tint);text-decoration:none}
+.links span.todo{color:var(--soft);border:1px dashed var(--rule);background:none}
+.copy{border:0;background:none;color:var(--soft);font-size:14px;padding:0;cursor:pointer;text-decoration:underline}
+.acts{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}
+.gap{color:var(--soft);font-style:italic}
+table.tt{border-collapse:collapse;width:100%;max-width:480px;font-variant-numeric:tabular-nums;margin:6px 0 12px}
+table.tt th,table.tt td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--rule)}
+table.tt th{font-family:Quicksand,sans-serif;font-weight:600;font-size:15px}
+table.tt tr.cur td{color:var(--orange);font-weight:600}
+table.ppl{border-collapse:collapse;width:100%;margin:4px 0 10px}
+table.ppl td{padding:6px 12px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.ppl td:first-child{font-weight:600;white-space:nowrap}
+
+/* checklist */
+.check,.body ul.check{list-style:none;padding:0;margin:4px 0 10px}
+.check li{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+.check label{flex:1;cursor:pointer}
+.check a.view{flex:none;font-size:15px;padding:4px 16px;border-radius:99px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c,var(--blue)) 12%,transparent)}
+.check a.view:hover{background:color-mix(in srgb,var(--c,var(--blue)) 22%,transparent)}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--done)}
+.check li.on label{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--rule)}
+.bar{height:6px;border-radius:9px;background:var(--rule);overflow:hidden;margin:6px 0 4px;max-width:420px}
+.bar i{display:block;height:100%;background:var(--done);width:0;transition:width .25s}
+.small{font-size:14px;color:var(--soft)}
+.signoff{margin:14px 0 4px}
+.signoff p{margin:0 0 10px}
+.go{display:inline-block;padding:10px 22px;border-radius:99px;background:var(--c,var(--blue));color:var(--bg);text-decoration:none;font-family:Quicksand,sans-serif;font-weight:600}
+.go:hover{filter:brightness(1.08)}
+
+/* room finder */
+.finder{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.finder input{width:150px;padding:10px 14px;font-size:20px;letter-spacing:.06em;border:1.5px solid var(--rule);border-radius:10px;background:var(--tint)}
+.finder input:focus{outline:none;border-color:var(--blue);background:var(--bg)}
+.room{margin:6px 0 10px;font-size:18px;min-height:1.6em}
+.room b{font-family:Quicksand,sans-serif;font-weight:700}
+.map{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff;margin:8px 0}
+
+/* comms view */
+.stamp{display:none;font-size:13px;color:var(--soft);margin-top:6px}
+.comms .stamp{display:block}
+.stamp.old{color:var(--orange);font-weight:600}
+#commsPanel{display:none;margin:20px 0;padding:16px 18px;border:1.5px dashed var(--orange);border-radius:14px}
+.comms #commsPanel{display:block}
+#commsPanel h2{font-size:20px;margin-bottom:6px}
+#commsPanel ul{margin:6px 0 0;padding-left:20px}
+
+.gate{padding:28px 0 60px;max-width:36em}
+.gate h1{margin-top:26px}
+.gmsg{min-height:1.5em;font-size:17px}
+.gate .go{border:0;cursor:pointer;font-size:17px;margin:6px 0 14px}
+footer{margin:60px 0 0;padding:24px 0 40px;border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
+footer p{margin:0 0 6px}
+@media (max-width:560px){body{font-size:16px}.seg{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="gate" id="gate" hidden>
+    <div class="brand"><img src="logo.png" alt="Thomas Tallis School"></div>
+    <h1>TALLIS Handbook</h1>
+    <p class="lede">How things work at Tallis, for everyone who works here.</p>
+    <p class="gmsg" id="gateMsg"></p>
+    <button type="button" class="go" id="signIn">Sign in with your Tallis Google account</button>
+    <p class="small">Only Thomas Tallis staff can open the Handbook.</p>
+  </section>
+  <div id="app" hidden>
+  <header class="top">
+    <div class="brand"><img src="logo.png" alt="Thomas Tallis School"></div>
+    <h1>TALLIS Handbook</h1>
+    <p class="lede">How things work at Tallis, for everyone who works here. If you’re new, start with the first section. Each answer comes first; open it for the detail.</p>
+  </header>
+
+  <div class="search" id="searchBar">
+    <div class="srow"><label for="q">What do you need?</label><button type="button" class="totop" id="toTop" hidden>Back to the top</button></div>
+    <input id="q" type="search" placeholder="Try ‘sick’, ‘art’ or a room number" autocomplete="off">
+    <ul class="results" id="results" hidden></ul>
+  </div>
+
+  <div class="now" id="now" aria-live="polite"></div>
+
+  <nav aria-label="Sections"><ul class="quick" id="quick"></ul></nav>
+
+  <div id="commsPanel"></div>
+
+  <main id="main"></main>
+
+  <footer>
+    <p>For how we like to do things here, see <a href="https://tallisculture.com/">TALLIS Culture</a>.</p>
+    <p>Something wrong or missing? Use the link under any topic, or email <a href="mailto:comms@thomastallis.org.uk">comms@thomastallis.org.uk</a>.</p>
+    <p><a href="#" id="signOut">Sign out</a></p>
+  </footer>
+  </div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(t,u)=>({t,u});          // a link
+const TODO=t=>({t,todo:true});   // a link still to come
+const gap=t=>`<p class="gap">${t}</p>`;
+
+/* ---------- content: filled from the Google Sheet ---------- */
+let DAY={"7-8":[],"9-13":[]}, BLOCKS={}, KNOWN={}, WHERE=[], SEC=[], WEEK=[], COL={};
+let SIGNOFF="", COMMS="comms@thomastallis.org.uk";
+const FLOORS=["Ground floor","First floor","Second floor"];
+function ttTable(g){return `<table class="tt" data-g="${g}"><tr><th>Years ${g==="7-8"?"7 and 8":"9 to 13"}</th><th>Time</th></tr>`+DAY[g].map(r=>`<tr data-f="${r[1]}" data-t="${r[2]}"><td>${r[0]}</td><td>${r[1]} to ${r[2]}</td></tr>`).join("")+`</table>`}
+function findRoom(raw){
+  const s=raw.toUpperCase().replace(/[^0-9A-Z]/g,"");
+  const m=s.match(/^([0-2])([1-6])(\d{2})([A-Z]?)$/);
+  if(!s) return "";
+  if(!m){
+    if(/^\d{1,3}$/.test(s)) return `<span class="small">Keep going: room numbers have four digits, like 1.3.15.</span>`;
+    return `<span class="small">That doesn’t look like a Tallis room number. They have four digits, like 1.3.15.</span>`;
+  }
+  const [,f,b,r,x]=m, key=f+b+r;
+  const on=BLOCKS[b][+f];
+  const named=KNOWN[key]?` This is ${KNOWN[key]}.`:"";
+  return `Room <b>${f}.${b}.${r}${x}</b> is on the <b>${FLOORS[+f].toLowerCase()}</b> of <b>Block ${b}</b>.${named}<br><span class="small">On this floor: ${on}.</span>`;
+}
+const whereTable=()=>`<table class="ppl">${WHERE.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`).join("")}</table>`;
+function whereHits(v){const ws=v.split(/\s+/).filter(w=>w.length>=2);return WHERE.filter(w=>ws.some(q=>w[2].some(a=>a===q||(q.length>=3&&a.startsWith(q)))))}
+const secOf=id=>(SEC.find(s=>s.topics.some(t=>t.id===id))||{}).id;
+const report=t=>"mailto:"+COMMS+"?subject="+encodeURIComponent("TALLIS Handbook: "+t.title)+"&body="+encodeURIComponent("Topic: "+t.title+"\nLink: "+location.href.split("#")[0].split("?")[0]+"#"+t.id+"\n\nWhat is wrong or missing:\n\n");
+/* ---------- render ---------- */
+const main=document.getElementById("main");
+const linksHTML=ls=>ls&&ls.length?`<div class="links">${ls.map(l=>l.todo?`<span class="todo" title="Link to come">${esc(l.t)}</span>`:`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>`:"";
+function monthsOld(c){const [y,m]=c.split("-").map(Number);const n=new Date();return (n.getFullYear()-y)*12+(n.getMonth()+1-m)}
+function special(t){
+  if(t.special==="checklist"){
+    const done=store.get("tst-week",{});
+    return `<div class="bar"><i id="wkbar"></i></div><p class="small" id="wkcount"></p><ul class="check">`+WEEK.map((w,i)=>`<li class="${done[i]?"on":""}"><input type="checkbox" id="w${i}" data-i="${i}" ${done[i]?"checked":""}><label for="w${i}">${esc(w[1])}</label><a class="view" href="#${w[0]}" aria-label="View: ${esc(w[1])}">View</a></li>`).join("")+`</ul><div class="signoff" id="signoff"></div>`;
+  }
+  if(t.special==="timetable") return `<div style="display:flex;gap:24px;flex-wrap:wrap">${ttTable("7-8")}${ttTable("9-13")}</div><p class="small">On Wednesdays in Week B the day ends with PM registration, 14:05 to 14:20.</p>`;
+  if(t.special==="where") return whereTable()+`<p class="small">Taken from the school map.</p>`;
+  if(t.special==="finder") return `<div class="finder"><input id="roomIn" inputmode="text" placeholder="1.3.15" aria-label="Room number" maxlength="7"></div><div class="room" id="roomOut"></div><p class="small">Room numbers have three parts: the floor (0 ground, 1 first, 2 second), the block (1 to 6), then the room. So 1.5.13 is room 13 on the first floor of Block 5.</p>`;
+  return "";
+}
+function render(){
+  main.innerHTML=SEC.map((s,si)=>`<section class="sec" id="${s.id}" style="--c:${COL[s.id]}"><h2><span class="n">${si+1}</span>${esc(s.title)}</h2><p class="sum">${esc(s.sum)}</p>`+
+    s.topics.map(t=>{const old=monthsOld(t.checked)>=12;
+      return `<details class="t" id="${t.id}"><summary><h3>${esc(t.title)}</h3><span class="a">${t.a}</span></summary><div class="body">${special(t)}${t.body||""}${linksHTML(t.links)}<div class="acts"><button class="copy" data-id="${t.id}">Copy a link to this</button><a class="copy" href="${report(t)}">Something wrong here?</a></div><div class="stamp ${old?"old":""}">Checked ${t.checked}${old?" · due for review":""}</div></div></details>`}).join("")+`<p class="secend"><a href="#top" data-top>Back to the top</a></p></section>`).join("");
+  document.getElementById("quick").innerHTML=SEC.map(x=>`<li><a href="#${x.id}" style="--c:${COL[x.id]}">${esc(x.title)}</a></li>`).join("");
+  weekCount();
+}
+function weekCount(){const done=store.get("tst-week",{});const n=WEEK.filter((_,i)=>done[i]).length;const b=document.getElementById("wkbar"),c=document.getElementById("wkcount");if(b)b.style.width=(100*n/WEEK.length)+"%";if(c)c.textContent=`${n} of ${WEEK.length} done`;
+  const so=document.getElementById("signoff");if(!so)return;
+  so.innerHTML=n===WEEK.length
+    ?`<p><b>All done.</b> Now sign the form for HR. You’ll sign in with your school account, and it records your name and the date.</p><a class="go" href="${SIGNOFF}" target="_blank" rel="noopener">Sign the form for HR</a>`
+    :`<p class="small">When all ${WEEK.length} are ticked, the form for HR will open here. Your ticks are saved on this device, so you can come back to them.</p>`}
+
+/* ---------- interactions ---------- */
+main.addEventListener("change",e=>{const i=e.target.dataset.i;if(i===undefined)return;const done=store.get("tst-week",{});done[i]=e.target.checked;store.set("tst-week",done);e.target.closest("li").classList.toggle("on",e.target.checked);weekCount()});
+main.addEventListener("input",e=>{if(e.target.id==="roomIn")document.getElementById("roomOut").innerHTML=findRoom(e.target.value)});
+main.addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;const u=location.href.split("#")[0]+"#"+b.dataset.id;
+  const ok=()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Copy a link to this",1800)};
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>prompt("Copy this link",u));else prompt("Copy this link",u)});
+
+function openHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);if(!el)return;
+  if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"});
+  if(id==="rooms")setTimeout(()=>{const r=document.getElementById("roomIn");r&&r.focus()},400)}
+window.addEventListener("hashchange",openHash);
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash){e.preventDefault();openHash()}});
+
+/* search */
+const strip=h=>h.replace(/<[^>]+>/g," ");
+let INDEX=[];
+function buildIndex(){INDEX=SEC.flatMap(s=>s.topics.map(t=>({id:t.id,sec:s.title,title:t.title,a:strip(t.a),hay:(s.title+" "+t.title+" "+strip(t.a)+" "+strip(t.body||"")+" "+(t.links||[]).map(l=>l.t).join(" ")).toLowerCase()})))}
+const SYN={sick:"absence ill",ill:"absence sick",late:"absence",holiday:"leave",pay:"payslip itrent",salary:"payslip itrent",print:"photocopy repro copier",copy:"photocopier repro",wifi:"helpdesk",computer:"helpdesk laptop",laptop:"it",lunch:"thumbprint meals lunch",food:"lunch meals nuts café",park:"parking permit",car:"parking",fire:"alarm evacuation assembly",evacuation:"fire alarm assembly",drill:"fire alarm",muga:"fire alarm assembly basketball",basketball:"fire assembly basketball",assembly:"fire alarm",worried:"safeguarding concern",abuse:"safeguarding concern",password:"logins helpdesk",union:"reps",pension:"pensions",wellbeing:"wellbeing employee assistance",counselling:"wellbeing employee assistance",eap:"employee assistance",mcl:"employee assistance",mental:"wellbeing employee assistance",health:"wellbeing",stress:"wellbeing",bike:"cycle",bicycle:"cycle",glasses:"eye",address:"personal details",bank:"personal details",appraisal:"appraisal probation",bereavement:"bereavement manage",anxiety:"employee assistance",depression:"employee assistance",debt:"employee assistance",money:"employee assistance",legal:"employee assistance",therapy:"employee assistance",cbt:"employee assistance"};
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();
+  if(!v){res.hidden=true;res.innerHTML="";return}
+  const room=v.replace(/[^0-9a-z]/g,"");
+  let out="";
+  if(/^[0-2][1-6]\d{2}[a-z]?$/.test(room)) out+=`<li><a href="#rooms" data-room="${esc(v)}"><b>Room ${esc(v)}</b><span>${findRoom(v).replace(/<br>/g," ").replace(/<[^>]+>/g,"")}</span></a></li>`;
+  out+=whereHits(v).map(w=>`<li><a href="#where"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></a></li>`).join("");
+  const words=v.split(/\s+/).flatMap(w=>[w,...(SYN[w]||"").split(" ").filter(Boolean)]).filter(w=>w.length>=3);
+  let hits=INDEX.map(it=>({it,score:words.reduce((n,w)=>n+(it.title.toLowerCase().includes(w)?3:0)+(it.hay.includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  const top=hits.length?hits[0].score:0;hits.splice(0,hits.length,...hits.filter(x=>x.score>=top*0.5).slice(0,6));
+  out+=hits.map(({it})=>`<li><a href="#${it.id}"><b>${esc(it.title)}</b><span>${esc(it.a)}</span></a></li>`).join("");
+  res.innerHTML=out||`<li class="none">Nothing found. Try another word, or ask HR.</li>`;res.hidden=false;
+});
+res.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const r=a.dataset.room;q.value="";res.hidden=true;
+  if(r)setTimeout(()=>{const i=document.getElementById("roomIn");if(i){i.value=r;i.dispatchEvent(new Event("input",{bubbles:true}))}},50)});
+function goTop(e){if(e)e.preventDefault();q.value="";res.hidden=true;try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("toTop").addEventListener("click",goTop);
+document.addEventListener("click",e=>{if(e.target.closest("a[data-top]"))goTop(e)});
+new IntersectionObserver(([e])=>{document.getElementById("toTop").hidden=e.isIntersecting||e.boundingClientRect.top>0},{rootMargin:"-90px 0px 0px 0px"}).observe(document.getElementById("quick"));
+const bar=document.getElementById("searchBar");
+new IntersectionObserver(([e])=>bar.classList.toggle("stuck",e.intersectionRatio<1),{threshold:[1],rootMargin:"-1px 0px 0px 0px"}).observe(bar);
+
+/* now strip */
+let grp=store.get("tst-grp","9-13");
+const toMin=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
+function tick(){
+  const d=new Date(),day=d.getDay(),mins=d.getHours()*60+d.getMinutes();
+  const hm=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  const rows=DAY[grp];let what,next="";
+  if(day===0||day===6){what="It’s the weekend.";next="School starts on Monday with registration at 08:30."}
+  else if(mins<toMin("08:30")){what="Before school.";next=`Registration starts at 08:30${day===3?". Staff briefing is at 08:15 on Wednesdays":""}.`}
+  else if(mins>=toMin("15:05")){what="Lessons have finished for today.";next=day===5?"School starts on Monday at 08:30.":"Registration tomorrow at 08:30."}
+  else{const i=rows.findIndex(r=>mins>=toMin(r[1])&&mins<toMin(r[2]));
+    if(i<0){what="Between bells."}else{const r=rows[i];what=`<b>${r[0]}</b> until ${r[2]}`;
+      next=rows[i+1]?`Next: ${rows[i+1][0]} at ${rows[i+1][1]}.`:"";
+      if(day===3&&mins>=toMin("14:05"))next="If it’s Week B, the day ends with PM registration at 14:20."}}
+  document.getElementById("now").innerHTML=`<span class="clock">${hm}</span><span class="what">${what}</span><span class="seg" role="group" aria-label="Year group"><button data-g="7-8" aria-pressed="${grp==="7-8"}">Years 7–8</button><button data-g="9-13" aria-pressed="${grp==="9-13"}">Years 9–13</button></span><span class="next">${next}</span>`;
+  document.querySelectorAll("table.tt tr[data-f]").forEach(tr=>tr.classList.toggle("cur",day>0&&day<6&&mins>=toMin(tr.dataset.f)&&mins<toMin(tr.dataset.t)));
+}
+document.getElementById("now").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;grp=b.dataset.g;store.set("tst-grp",grp);tick()});
+
+/* comms view: add ?comms to the address */
+function comms(){
+  if(!/[?&]comms\b/.test(location.search))return;
+  document.body.classList.add("comms");
+  const all=SEC.flatMap(s=>s.topics.map(t=>({s,t})));
+  const old=all.filter(x=>monthsOld(x.t.checked)>=12);
+  const gaps=all.filter(x=>(x.t.body||"").includes('class="gap"')||(x.t.links||[]).some(l=>l.todo));
+  document.getElementById("commsPanel").innerHTML=`<h2>Comms view</h2><p class="small">Only you see this. ${all.length} topics: ${old.length} not checked for a year or more, ${gaps.length} with missing content or links.</p>
+  <p><b>Due for review</b></p><ul>${old.map(x=>`<li><a href="#${x.t.id}">${esc(x.t.title)}</a> <span class="small">(${x.s.title}, checked ${x.t.checked})</span></li>`).join("")}</ul>
+  <p style="margin-top:12px"><b>Gaps</b></p><ul>${gaps.map(x=>`<li><a href="#${x.t.id}">${esc(x.t.title)}</a> <span class="small">(${x.s.title})</span></li>`).join("")}</ul>`;
+}
+
+/* ---------- sign-in and loading ---------- */
+const CLIENT_ID="379462175028-a8917ab91uig93c2mt9sn94ou9puoekl.apps.googleusercontent.com";
+const SHEET_ID="1SJf3QqKw4kyx4z-HbPCliE2mnzjWdeWqdnXQi-EyC4Y";
+const SCOPE="https://www.googleapis.com/auth/spreadsheets.readonly";
+const TABS=["Topics","Sections","First week","School day","Rooms","Floors","Where things are","Settings"];
+const SPECIAL={week:"checklist",times:"timetable",rooms:"finder",where:"where"};
+let token=null, tokenClient=null, started=false;
+const ss={get(k){try{return JSON.parse(sessionStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+
+function gate(msg,busy){
+  document.getElementById("app").hidden=true;
+  const g=document.getElementById("gate");g.hidden=false;
+  document.getElementById("gateMsg").innerHTML=msg||"";
+  document.getElementById("signIn").hidden=!!busy;
+}
+function gisReady(){
+  try{
+    tokenClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,hd:"thomastallis.org.uk",callback:r=>{
+      if(r.error){gate("Sign-in didn’t finish. Please try again.");return}
+      token=r.access_token;ss.set("hb-tok",{v:token,exp:Date.now()+((+r.expires_in||3600)-60)*1000});load();
+    }});
+  }catch(e){gate("Google sign-in couldn’t start. Check your connection and reload the page.")}
+}
+function signIn(){
+  if(!tokenClient){gate("Google sign-in is still loading. Please try again in a moment.");return}
+  tokenClient.requestAccessToken({prompt:""});
+}
+function signOut(e){
+  if(e)e.preventDefault();
+  const t=token;token=null;ss.del("hb-tok");
+  try{if(t&&window.google)google.accounts.oauth2.revoke(t,()=>{})}catch(x){}
+  location.reload();
+}
+async function load(){
+  gate("Loading the Handbook…",true);
+  const url="https://sheets.googleapis.com/v4/spreadsheets/"+SHEET_ID+"/values:batchGet?"+TABS.map(t=>"ranges="+encodeURIComponent("'"+t+"'")).join("&")+"&valueRenderOption=FORMATTED_VALUE";
+  let r;
+  try{r=await fetch(url,{headers:{Authorization:"Bearer "+token}})}catch(e){gate("The Handbook couldn’t load. Check your connection, then try again.");return}
+  if(r.status===401){ss.del("hb-tok");token=null;gate("Your sign-in has expired. Please sign in again.");return}
+  if(r.status===403){gate("This account can’t open the Handbook. Make sure you’re signed in with your Thomas Tallis account, then try again.");return}
+  if(!r.ok){gate("The Handbook couldn’t load (error "+r.status+"). Please tell Comms: <a href=\"mailto:"+COMMS+"\">"+COMMS+"</a>.");return}
+  const j=await r.json();
+  try{applyData(j.valueRanges)}catch(e){gate("The Handbook’s content couldn’t be read. Please tell Comms: <a href=\"mailto:"+COMMS+"\">"+COMMS+"</a>.");console.error(e);return}
+  start();
+}
+
+/* turn sheet rows into the app's data */
+function rowsOf(vr){const v=(vr&&vr.values)||[];const h=(v[0]||[]).map(x=>String(x).trim());return v.slice(1).filter(r=>r.some(c=>String(c).trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]===undefined?"":String(r[i])).trim()])))}
+function inline(t){
+  const keep=[];const hold=h=>{keep.push(h);return "\u0000"+(keep.length-1)+"\u0000"};
+  let s=String(t);
+  s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>hold(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`));
+  s=s.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,m=>hold(`<a href="mailto:${esc(m)}">${esc(m)}</a>`));
+  s=s.replace(/\b0\d{2,3} ?\d{3,4} ?\d{3,4}\b/g,m=>hold(`<a href="tel:${m.replace(/\s/g,"")}">${esc(m)}</a>`));
+  s=esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>keep[+i]);
+}
+function block(md){
+  if(!md)return "";
+  return md.split(/\n\s*\n/).map(b=>{
+    const ls=b.split("\n").map(x=>x.trim()).filter(Boolean);
+    if(!ls.length)return "";
+    const img=ls[0].match(/^!?\[(?:The map image: )?([^\]]*?)\](?:\(([^)\s]+)\))?$/);
+    if(ls.length===1&&img&&/\.(jpe?g|png|webp|svg)$/i.test(img[2]||img[1])){const src=img[2]||img[1];return `<a href="${esc(src)}" target="_blank" rel="noopener"><img class="map" src="${esc(src)}" alt="Map of Thomas Tallis School showing Blocks 1 to 6 around the central concourse" loading="lazy"></a>`}
+    if(ls.every(x=>/^- /.test(x)))return "<ul>"+ls.map(x=>"<li>"+inline(x.slice(2))+"</li>").join("")+"</ul>";
+    if(ls.every(x=>/^\d+\. /.test(x)))return "<ol>"+ls.map(x=>"<li>"+inline(x.replace(/^\d+\. /,""))+"</li>").join("")+"</ol>";
+    if(/^TO COME:/i.test(ls[0]))return '<p class="gap">'+inline(ls.join(" ").replace(/^TO COME:\s*/i,""))+"</p>";
+    return "<p>"+ls.map(inline).join("<br>")+"</p>";
+  }).join("");
+}
+function linksOf(t){return String(t||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.lastIndexOf("|");if(i<0)return null;const label=x.slice(0,i).trim(),u=x.slice(i+1).trim();return /^to come$/i.test(u)?{t:label,todo:true}:{t:label,u}}).filter(Boolean)}
+function applyData(v){
+  const [topics,sections,week,day,rooms,floors,where,settings]=v.map(rowsOf);
+  const set=Object.fromEntries(settings.map(r=>[r["Setting"],r["Value"]]));
+  if(set["Sign-off form link"])SIGNOFF=set["Sign-off form link"];
+  if(set["Comms email"])COMMS=set["Comms email"];
+  COL={};SEC=sections.sort((a,b)=>(+a["Order"])-(+b["Order"])).map(r=>{COL[r["Label"]]=`light-dark(${r["Colour (light)"]||"#2b6480"},${r["Colour (dark)"]||"#7fb6d1"})`;return {id:r["Label"],title:r["Title"],sum:r["Summary"],topics:[]}});
+  const byTitle=Object.fromEntries(SEC.map(x=>[x.title,x]));
+  topics.forEach(r=>{
+    const sec=byTitle[r["Section"]];if(!sec||!r["Label"])return;
+    let det=r["Detail"]||"";const sp=SPECIAL[r["Label"]];
+    if(sp)det=det.replace(/^Built into the app[^\n]*\n*/i,"");
+    sec.topics.push({id:r["Label"],title:r["Title"],a:inline(r["Short answer"]),body:block(det),links:linksOf(r["Links"]),checked:r["Last checked"]||"",special:sp,order:+r["Order"]||99});
+  });
+  SEC.forEach(x=>x.topics.sort((a,b)=>a.order-b.order));
+  SEC=SEC.filter(x=>x.topics.length);
+  WEEK=week.sort((a,b)=>(+a["Order"])-(+b["Order"])).map(r=>[r["Opens topic (Label)"],r["Item"]]);
+  DAY={"7-8":[],"9-13":[]};
+  day.forEach(r=>{const g=/7/.test(r["Years"])&&/8/.test(r["Years"])?"7-8":/9/.test(r["Years"])?"9-13":null;if(g)DAY[g].push([r["Period"],r["From"],r["To"]])});
+  KNOWN=Object.fromEntries(rooms.map(r=>[r["Room"].replace(/\D/g,""),r["What it is"]]));
+  BLOCKS=Object.fromEntries(floors.map(r=>[String(parseInt(r["Block"])),[r["Ground floor"],r["First floor"],r["Second floor"]]]));
+  WHERE=where.map(r=>[r["Name"],r["Where"],String(r["Search words"]||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean)]);
+}
+function start(){
+  if(started)return;started=true;
+  document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;
+  buildIndex();render();tick();setInterval(tick,30000);comms();openHash();
+}
+/* boot */
+(function(){
+  if(window.__HB_TEST){applyData(window.__HB_TEST);start();return}
+  const t=ss.get("hb-tok");
+  if(t&&t.exp>Date.now()){token=t.v;load()}else gate("");
+})();
+document.getElementById("signIn").addEventListener("click",signIn);
+document.getElementById("signOut").addEventListener("click",signOut);
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="gisReady()"></script>
+</body>
+</html>
