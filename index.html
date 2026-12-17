@@ -330,7 +330,7 @@ function gate(msg,busy){
 }
 function gisReady(){
   try{
-    tokenClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,hd:"thomastallis.org.uk",callback:r=>{
+    tokenClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:r=>{
       if(r.error){gate("Sign-in didn’t finish. Please try again.");return}
       token=r.access_token;ss.set("hb-tok",{v:token,exp:Date.now()+((+r.expires_in||3600)-60)*1000});load();
     }});
