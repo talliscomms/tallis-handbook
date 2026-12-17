@@ -342,8 +342,7 @@ function signIn(){
 }
 function signOut(e){
   if(e)e.preventDefault();
-  const t=token;token=null;ss.del("hb-tok");
-  try{if(t&&window.google)google.accounts.oauth2.revoke(t,()=>{})}catch(x){}
+  token=null;ss.del("hb-tok");
   location.reload();
 }
 async function load(){
