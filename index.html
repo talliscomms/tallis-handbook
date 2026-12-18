@@ -338,7 +338,7 @@ function gisReady(){
 }
 function signIn(){
   if(!tokenClient){gate("Google sign-in is still loading. Please try again in a moment.");return}
-  tokenClient.requestAccessToken({prompt:""});
+  tokenClient.requestAccessToken({prompt:"select_account"});
 }
 function signOut(e){
   if(e)e.preventDefault();
